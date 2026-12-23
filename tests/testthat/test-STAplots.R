@@ -62,3 +62,19 @@ test_that("option spaTrend in STA plot functions properly", {
   expect_silent(p <- plot(modelSp, plotType = "spatial",
                           spaTrend = "percentage", output = FALSE))
 })
+
+test_that("STA spatial plot uses integer axis breaks for small offset coordinates", {
+  tdSub <- testTD
+  tdSub$E1 <- tdSub$E1[tdSub$E1$rowCoord %in% 1:4, ]
+  tdSub$E1$rowCoord <- tdSub$E1$rowCoord + 44
+  tdSub$E1$colCoord <- tdSub$E1$colCoord + 44
+  modelLm <- suppressMessages(
+    fitTD(tdSub, design = "rowcol", traits = "t1", engine = "lme4")
+  )
+  p <- plot(modelLm, plotType = "spatial", output = FALSE)
+  for (nm in c("p1", "p2", "p3", "p5")) {
+    panelParams <- ggplot2::ggplot_build(p$E1$t1[[nm]])$layout$panel_params[[1]]
+    expect_equal(panelParams$x$get_breaks(), 45:47)
+    expect_equal(panelParams$y$get_breaks(), 45:48)
+  }
+})

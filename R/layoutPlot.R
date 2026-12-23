@@ -92,9 +92,9 @@ layoutPlot <- function(x,
       ggplot2::theme(panel.background = ggplot2::element_blank(),
                      plot.title = ggplot2::element_text(hjust = 0.5)) +
       ## Move ticks to edge of the plot.
-      ggplot2::scale_x_continuous(breaks = scales::breaks_extended(Q = xMin:xMax),
+      ggplot2::scale_x_continuous(breaks = intBreaks(),
                                   expand = c(0, 0)) +
-      ggplot2::scale_y_continuous(breaks = scales::breaks_extended(Q = yMin:yMax),
+      ggplot2::scale_y_continuous(breaks = intBreaks(),
                                   expand = c(0, 0)) +
       ggplot2::ggtitle(plotTitle)
     if (sum(!is.na(trDat[["highlight."]])) > 0) {
