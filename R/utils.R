@@ -646,3 +646,29 @@ getGeoms <- function(p) {
     class(x$geom)[1]
   }, FUN.VALUE = character(1))
 }
+
+#' Helper function for creating integer breaks for coordinate axes.
+#'
+#' @noRd
+#' @keywords internal
+intBreaks <- function(n = 5) {
+  function(x) {
+    x <- x[is.finite(x)]
+    if (length(x) == 0) {
+      return(numeric())
+    }
+    rng <- range(x)
+    br <- scales::breaks_pretty(n = n)(rng)
+    br <- br[br %% 1 == 0 & br >= rng[1] & br <= rng[2]]
+    if (length(br) == 0) {
+      lo <- ceiling(rng[1])
+      hi <- floor(rng[2])
+      if (lo <= hi) {
+        br <- seq(lo, hi, by = 1)
+      } else {
+        br <- scales::breaks_extended(n = n)(rng)
+      }
+    }
+    return(br)
+  }
+}

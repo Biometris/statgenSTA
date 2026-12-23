@@ -103,3 +103,23 @@ test_that("plot works correctly if no trial is defined", {
   testTD2$E1[["trial"]] <- NULL
   expect_silent(plot(testTD2, plotType = "layout"))
 })
+
+test_that("TD layout plot uses integer axis breaks for small offset coordinates", {
+  tdSub <- testTD
+  tdSub$E1 <- tdSub$E1[tdSub$E1$rowCoord %in% 1:4, ]
+  tdSub$E1$rowCoord <- tdSub$E1$rowCoord + 44
+  tdSub$E1$colCoord <- tdSub$E1$colCoord + 44
+  pSub <- plot(tdSub, plotType = "layout", output = FALSE)
+  panelSub <- ggplot2::ggplot_build(pSub$E1)$layout$panel_params[[1]]
+  expect_equal(panelSub$x$get_breaks(), 45:47)
+  expect_equal(panelSub$y$get_breaks(), 45:48)
+
+  tdOne <- testTD
+  tdOne$E1 <- tdOne$E1[tdOne$E1$rowCoord == 1 & tdOne$E1$colCoord == 1, ]
+  tdOne$E1$rowCoord <- 45
+  tdOne$E1$colCoord <- 45
+  pOne <- plot(tdOne, plotType = "layout", output = FALSE)
+  panelOne <- ggplot2::ggplot_build(pOne$E1)$layout$panel_params[[1]]
+  expect_equal(panelOne$x$get_breaks(), 45)
+  expect_equal(panelOne$y$get_breaks(), 45)
+})

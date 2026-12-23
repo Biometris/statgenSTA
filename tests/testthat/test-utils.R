@@ -81,3 +81,14 @@ test_that("mapData functions properly", {
   expect_equal(unique(mapDat$region),
                       c("Belgium", "France", "UK", "Netherlands"))
 })
+
+test_that("intBreaks returns integer breaks", {
+  brFun <- intBreaks()
+  expect_equal(brFun(c(44.5, 48.5)), 45:48)
+  expect_equal(brFun(c(44.5, 47.5)), 45:47)
+  expect_equal(brFun(c(44.5, 45.5)), 45)
+  expect_equal(brFun(c(0.5, 4.5)), 1:4)
+  brLarge <- brFun(c(44.5, 64.5))
+  expect_true(all(brLarge %% 1 == 0))
+  expect_equal(brFun(numeric()), numeric())
+})

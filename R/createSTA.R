@@ -610,19 +610,15 @@ fieldPlot <- function(plotDat,
                       xTicks = ggplot2::waiver(),
                       spaTrend = "raw",
                       ...) {
-  xMin <- min(plotDat[["colCoord"]])
-  xMax <- max(plotDat[["colCoord"]])
-  yMin <- min(plotDat[["rowCoord"]])
-  yMax <- max(plotDat[["rowCoord"]])
   p <- ggplot2::ggplot(data = plotDat,
                        ggplot2::aes(x = .data[["colCoord"]],
                                     y = .data[["rowCoord"]],
                                     fill = .data[[fillVar]])) +
     ggplot2::geom_tile(na.rm = TRUE) +
     ## Remove empty space between ticks and actual plot.
-    ggplot2::scale_x_continuous(breaks = scales::breaks_extended(Q = xMin:xMax),
+    ggplot2::scale_x_continuous(breaks = intBreaks(),
                                 expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(breaks = scales::breaks_extended(Q = yMin:yMax),
+    ggplot2::scale_y_continuous(breaks = intBreaks(),
                                 expand = c(0, 0)) +
     ## No background. Center and resize title. Resize axis labels.
     ## Remove legend title and resize legend entries.
